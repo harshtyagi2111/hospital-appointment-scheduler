@@ -1,0 +1,28 @@
+# Intents & entities for AstraSchedule (Inya.ai)
+intents:
+  - book
+  - reschedule
+  - cancel
+  - availability
+  - previsit
+  - directions
+entities:
+  - name
+  - phone
+  - patient_id
+  - specialty
+  - provider
+  - branch
+  - date
+  - time
+  - modality
+  - insurance
+  - notes
+actions:
+  - check_availability (POST /webhook/inya, action=check_availability)
+  - create_booking (POST /webhook/inya, action=create_booking)
+  - cancel_booking (POST /webhook/inya, action=cancel_booking)
+policies:
+  - low_confidence -> confirm or escalate
+  - conflict_check -> propose alternatives
+  - buffers -> BOOKING_BUFFER_MIN between slots

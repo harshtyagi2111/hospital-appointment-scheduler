@@ -1,0 +1,11 @@
+services:
+  api:
+    build: ../backend
+    environment:
+      - DATABASE_URL=sqlite:///./app.db
+      - DEFAULT_BRANCH_ID=BLR-KOR
+      - BOOKING_BUFFER_MIN=10
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../backend:/app

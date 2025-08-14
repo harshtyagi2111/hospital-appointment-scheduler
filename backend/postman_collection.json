@@ -1,0 +1,182 @@
+{
+  "info": {
+    "name": "AstraSchedule API",
+    "_postman_id": "placeholder",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Providers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/providers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "providers"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Availability",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"provider_id\": \"DR123\", \"date\": \"2025-08-21\", \"duration_min\": 20}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/availability",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "availability"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"user_name\": \"Riya Gupta\", \"phone\": \"+919999999999\", \"provider_id\": \"DR123\", \"branch_id\": \"BLR-KOR\", \"start\": \"2025-08-21T10:30:00+05:30\", \"duration_min\": 20}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/booking",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "booking"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cancel Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\": 1}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/cancel",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "cancel"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Inya Webhook \u2013 Check Availability",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"action\": \"check_availability\", \"user\": {\"name\": \"Test\", \"phone\": \"+910\"}, \"appointment\": {\"provider_id\": \"DR123\", \"start\": \"2025-08-21T09:00:00+05:30\", \"duration_min\": 20}}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/webhook/inya",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "webhook",
+            "inya"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Inya Webhook \u2013 Create Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"action\": \"create_booking\", \"user\": {\"name\": \"Riya Gupta\", \"phone\": \"+9199999999\"}, \"appointment\": {\"type\": \"consultation\", \"modality\": \"in_person\", \"specialty\": \"Orthopedics\", \"provider_id\": \"DR123\", \"branch_id\": \"BLR-KOR\", \"start\": \"2025-08-21T10:30:00+05:30\", \"duration_min\": 20, \"notes\": \"Knee pain\"}}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/webhook/inya",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "webhook",
+            "inya"
+          ]
+        }
+      }
+    }
+  ]
+}
